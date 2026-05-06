@@ -1,0 +1,62 @@
+bundle:
+  name: markets-research-app
+
+# Variables — override per target as needed.
+variables:
+  ka_endpoint_url:
+    description: Knowledge Assistant serving endpoint URL (Agent Bricks).
+    default: https://e2-demo-field-eng.cloud.databricks.com/serving-endpoints/ka-00afd3e3-endpoint/invocations
+  metadata_table:
+    description: Delta table populated by the Agent Bricks Information Extraction job.
+    default: users.maksim_nikiforov.securities_metadata
+  warehouse_id:
+    description: SQL warehouse used to load IE metadata at app startup.
+    default: 4b9b953939869799
+
+# DABs respects .gitignore by default; explicitly opt-in the built frontend.
+sync:
+  include:
+    - frontend/dist/**
+  exclude:
+    - frontend/node_modules/**
+    - frontend/src/**
+    - frontend/public/**
+    - frontend/.gitignore
+    - frontend/eslint.config.js
+    - frontend/index.html
+    - frontend/package*.json
+    - frontend/tsconfig*.json
+    - frontend/vite.config.ts
+    - frontend/README.md
+
+resources:
+  apps:
+    markets_research:
+      name: markets-research
+      description: |
+        Global Markets Research — internal research desk over indexed PDFs.
+        Powered by Agent Bricks Knowledge Assistant for Q&A and Information
+        Extraction for source-document metadata.
+      source_code_path: ${workspace.file_path}
+      config:
+        command:
+          - uvicorn
+          - app:app
+          - --host
+          - 0.0.0.0
+          - --port
+          - "8000"
+        env:
+          - name: KA_ENDPOINT_URL
+            value: ${var.ka_endpoint_url}
+          - name: METADATA_TABLE
+            value: ${var.metadata_table}
+          - name: WAREHOUSE_ID
+            value: ${var.warehouse_id}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://e2-demo-field-eng.cloud.databricks.com
