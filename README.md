@@ -2,6 +2,8 @@
 
 A Databricks App that turns a corpus of research PDFs into a chat-driven research desk.
 
+![Global Markets Research — chat interface with rich Sources card](docs/screenshot.png)
+
 - **Q&A** is powered by an [Agent Bricks **Knowledge Assistant**](https://docs.databricks.com/aws/en/generative-ai/agent-bricks/knowledge-assistant).
 - **Source-panel metadata** (title, series, region, date, authors, asset classes, tickers, house view) comes from an [Agent Bricks **Information Extraction**](https://docs.databricks.com/aws/en/generative-ai/agent-bricks/information-extraction) job persisted to a Delta table.
 - **PDF citations** open in an in-app side panel with the cited line highlighted via a server-side annotation injected with PyMuPDF.
